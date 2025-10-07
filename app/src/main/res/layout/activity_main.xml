@@ -26,21 +26,17 @@
         app:layout_constraintTop_toTopOf="parent"
         android:textColor="@color/white"/>
 
-    <!-- ListView que mostrará los sensores -->
-    <ListView
-        android:id="@+id/listaSensores"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvSensores"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:divider="@android:color/darker_gray"
-        android:dividerHeight="0.5dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp"
-        app:layout_constraintBottom_toTopOf="@id/btnActualizar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvTitulo"
-        android:background="@color/white_opaco"/>
+        app:layout_constraintBottom_toTopOf="@id/btnActualizar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"/>
+
 
     <!-- Botón para actualizar -->
     <Button

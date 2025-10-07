@@ -4,35 +4,34 @@ import android.hardware.Sensor;
 import android.hardware.SensorManager;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.ListView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
-    private ListView listaSensores;
+    private RecyclerView rvSensores;
     private Button btnActualizar;
     private SensorManager gestorSensores;
+    private SensorAdapter adapter;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        listaSensores = findViewById(R.id.listaSensores);
+        rvSensores = findViewById(R.id.rvSensores);
         btnActualizar = findViewById(R.id.btnActualizar);
 
-        //Llamar al servicio de sensores
         gestorSensores = (SensorManager) getSystemService(SENSOR_SERVICE);
+
+        rvSensores.setLayoutManager(new LinearLayoutManager(this));
 
         cargarSensores();
 
@@ -47,18 +46,13 @@ public class MainActivity extends AppCompatActivity {
 
     private void cargarSensores() {
         List<Sensor> lista = gestorSensores.getSensorList(Sensor.TYPE_ALL);
-        List<String> nombresSensores = new ArrayList<>();
+        List<SensorItem> sensores = new ArrayList<>();
 
         for (Sensor sensor : lista){
-            nombresSensores.add(sensor.getName());
+            sensores.add(new SensorItem(sensor));
         }
 
-        ArrayAdapter<String> adaptador = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_1,
-                nombresSensores
-        );
-
-        listaSensores.setAdapter(adaptador);
+        adapter = new SensorAdapter(sensores);
+        rvSensores.setAdapter(adapter);
     }
 }
